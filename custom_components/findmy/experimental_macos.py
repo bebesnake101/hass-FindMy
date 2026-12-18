@@ -1227,6 +1227,7 @@ class MacOSAppleAccount(AsyncAppleAccount):
                 "Accept": "*/*",
                 "User-Agent": provider.user_agent,
                 "X-MMe-Client-Info": self._anisette.client,
+                "X-Apple-I-MD-M": cpd.get("X-Apple-I-MD-M", ""),
             },
             data=plistlib.dumps(
                 {"Header": {"Version": "1.0.1"}, "Request": {"cpd": cpd, **parameters}}
